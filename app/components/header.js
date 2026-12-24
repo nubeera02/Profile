@@ -55,8 +55,28 @@ export default function Header() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleNavClick = (e, id) => {
+    setActiveSection(id);
+    setMobileOpen(false);
+    const el = document.getElementById(id);
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const handleNavClick = (e, id) => {
+    setActiveSection(id);
+    setMobileOpen(false);
+    const el = document.getElementById(id);
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
     <>
@@ -70,6 +90,7 @@ export default function Header() {
           {/* Monogram & Brand */}
           <Link
             href="/#hero"
+            onClick={(e) => handleNavClick(e, "hero")}
             className="d-flex align-items-center gap-2 text-decoration-none text-nowrap"
           >
             <span
@@ -103,7 +124,7 @@ export default function Header() {
                 <Link
                   key={item.id}
                   href={`/#${item.id}`}
-                  onClick={() => setActiveSection(item.id)}
+                  onClick={(e) => handleNavClick(e, item.id)}
                   className={`enterprise-nav-link text-nowrap ${
                     activeSection === item.id ? "active" : ""
                   }`}
@@ -135,7 +156,7 @@ export default function Header() {
             </button>
             <Link
               href="/#contact"
-              onClick={() => setActiveSection("contact")}
+              onClick={(e) => handleNavClick(e, "contact")}
               className="btn-accent-gradient d-none d-md-inline-flex text-nowrap"
               style={{ padding: "7px 18px", fontSize: "0.84rem" }}
             >
@@ -172,10 +193,7 @@ export default function Header() {
                 <Link
                   key={item.id}
                   href={`/#${item.id}`}
-                  onClick={() => {
-                    setActiveSection(item.id);
-                    setMobileOpen(false);
-                  }}
+                  onClick={(e) => handleNavClick(e, item.id)}
                   className={`enterprise-nav-link ${
                     activeSection === item.id ? "active" : ""
                   }`}
@@ -185,7 +203,7 @@ export default function Header() {
               ))}
               <Link
                 href="/#contact"
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => handleNavClick(e, "contact")}
                 className="btn-accent-gradient justify-content-center mt-2"
               >
                 Discuss Corporate Training
