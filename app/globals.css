@@ -2785,3 +2785,14 @@ h1, h2, h3, h4, h5, h6 {
     transition: none !important;
   }
 }
+
+/* Larger, Clearly Visible Company Logos */
+.logo-tile-dark {
+  height: 96px !important;
+  min-width: 160px !important;
+  padding: 14px 18px !important;
+}
+
+.logo-tile-dark img {
+  max-height: 64px !important;
+}

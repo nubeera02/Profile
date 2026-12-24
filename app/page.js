@@ -29,9 +29,9 @@ export default function Home() {
       <main id="main">
         <Hero />
         <About />
+        <Resume />
         <Skills />
         <Services />
-        <Resume />
         <Gallery />
         <Testimonial />
         <Blog />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 
 const navItems = [
   { id: "hero", label: "Home" },
@@ -66,7 +67,7 @@ export default function Header() {
       <header className="enterprise-nav">
         <div className="container d-flex align-items-center justify-content-between py-2">
           {/* Monogram & Brand */}
-          <a
+          <Link
             href="/#hero"
             className="d-flex align-items-center gap-2 text-decoration-none text-nowrap"
           >
@@ -91,14 +92,14 @@ export default function Header() {
             >
               Mujahed Hussaini
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation (Single Row) */}
           <nav className="d-none d-xl-flex align-items-center gap-1 flex-nowrap">
             {navItems
               .filter((item) => item.id !== "contact")
               .map((item) => (
-                <a
+                <Link
                   key={item.id}
                   href={`/#${item.id}`}
                   onClick={() => setActiveSection(item.id)}
@@ -107,7 +108,7 @@ export default function Header() {
                   }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
           </nav>
 
@@ -131,14 +132,14 @@ export default function Header() {
             >
               <i className={`bi ${theme === "dark" ? "bi-sun-fill" : "bi-moon-stars-fill"}`} />
             </button>
-            <a
+            <Link
               href="/#contact"
               onClick={() => setActiveSection("contact")}
               className="btn-accent-gradient d-none d-md-inline-flex text-nowrap"
               style={{ padding: "7px 18px", fontSize: "0.84rem" }}
             >
               Contact
-            </a>
+            </Link>
             <button
               type="button"
               className="btn d-xl-none p-2"
@@ -167,7 +168,7 @@ export default function Header() {
           >
             <div className="d-flex flex-column gap-2">
               {navItems.map((item) => (
-                <a
+                <Link
                   key={item.id}
                   href={`/#${item.id}`}
                   onClick={() => {
@@ -179,15 +180,15 @@ export default function Header() {
                   }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
-              <a
+              <Link
                 href="/#contact"
                 onClick={() => setMobileOpen(false)}
                 className="btn-accent-gradient justify-content-center mt-2"
               >
                 Discuss Corporate Training
-              </a>
+              </Link>
             </div>
           </div>
         )}

@@ -224,8 +224,8 @@ export default function Resume() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(130px, 1fr))",
-              gap: "14px",
+              gridTemplateColumns: "repeat(auto-fill, minmax(165px, 1fr))",
+              gap: "16px",
             }}
           >
             {activeLogos.map((file, i) => (

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer
@@ -18,12 +20,12 @@ export default function Footer() {
             </p>
           </div>
           <div className="col-lg-7 d-flex flex-wrap gap-2 justify-content-lg-end">
-            <a href="/#about" className="enterprise-nav-link">About</a>
-            <a href="/#expertise" className="enterprise-nav-link">Expertise</a>
-            <a href="/#training" className="enterprise-nav-link">Corporate Training</a>
-            <a href="/#experience" className="enterprise-nav-link">Experience</a>
-            <a href="/#insights" className="enterprise-nav-link">Insights</a>
-            <a href="/#contact" className="enterprise-nav-link">Contact</a>
+            <Link href="/#about" className="enterprise-nav-link">About</Link>
+            <Link href="/#expertise" className="enterprise-nav-link">Expertise</Link>
+            <Link href="/#training" className="enterprise-nav-link">Corporate Training</Link>
+            <Link href="/#experience" className="enterprise-nav-link">Experience</Link>
+            <Link href="/#insights" className="enterprise-nav-link">Insights</Link>
+            <Link href="/#contact" className="enterprise-nav-link">Contact</Link>
           </div>
         </div>
 

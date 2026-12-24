@@ -132,7 +132,7 @@ export default function Hero() {
                   Discuss Corporate Training <i className="bi bi-arrow-right" />
                 </a>
                 <a
-                  href="/trainer-profile.html"
+                  href="trainer-profile.html"
                   target="_blank"
                   rel="noreferrer"
                   className="btn-outline-dark-ui"
@@ -147,49 +147,6 @@ export default function Hero() {
           </div>
         </div>
       </section>
-
-      {/* Compact Trust & Corporate Experience Strip */}
-      <div
-        className="trust-strip-bar"
-        style={{
-          background: "var(--bg-secondary)",
-          borderTop: "1px solid var(--border-dark)",
-          borderBottom: "1px solid var(--border-dark)",
-          padding: "14px 0",
-        }}
-      >
-        <div className="container mb-2 text-center">
-          <span
-            style={{
-              fontSize: "0.7rem",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              color: "var(--text-secondary)",
-              fontWeight: 600,
-            }}
-          >
-            Industrial, Corporate &amp; Retail Training Associations
-          </span>
-        </div>
-        <div className="marquee-wrapper">
-          <div className="marquee-track">
-            {[...trustLogos, ...trustLogos].map((file, idx) => (
-              <div
-                key={idx}
-                className="logo-tile-dark"
-                style={{ height: 48, minWidth: 100, padding: "6px 12px" }}
-              >
-                <img
-                  src={`assets/img/client-logo/${file}`}
-                  alt={file.replace(/\.[^/.]+$/, "")}
-                  style={{ maxHeight: 30 }}
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
     </>
   );
 }
