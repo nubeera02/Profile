@@ -6,9 +6,10 @@ import Link from "next/link";
 const navItems = [
   { id: "hero", label: "Home" },
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
   { id: "expertise", label: "Expertise" },
   { id: "training", label: "Corporate Training" },
-  { id: "experience", label: "Experience" },
+  { id: "gallery", label: "Gallery" },
   { id: "testimonials", label: "Testimonials" },
   { id: "insights", label: "Insights" },
   { id: "contact", label: "Contact" },

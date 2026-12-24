@@ -2796,3 +2796,11 @@ h1, h2, h3, h4, h5, h6 {
 .logo-tile-dark img {
   max-height: 64px !important;
 }
+
+/* Uniformly Big & Clearly Visible Company Logos */
+.logo-tile-dark img {
+  width: 120px !important;
+  height: 64px !important;
+  max-height: 64px !important;
+  object-fit: contain !important;
+}

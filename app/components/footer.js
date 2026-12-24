@@ -21,9 +21,11 @@ export default function Footer() {
           </div>
           <div className="col-lg-7 d-flex flex-wrap gap-2 justify-content-lg-end">
             <Link href="/#about" className="enterprise-nav-link">About</Link>
+            <Link href="/#experience" className="enterprise-nav-link">Experience</Link>
             <Link href="/#expertise" className="enterprise-nav-link">Expertise</Link>
             <Link href="/#training" className="enterprise-nav-link">Corporate Training</Link>
-            <Link href="/#experience" className="enterprise-nav-link">Experience</Link>
+            <Link href="/#gallery" className="enterprise-nav-link">Gallery</Link>
+            <Link href="/#testimonials" className="enterprise-nav-link">Testimonials</Link>
             <Link href="/#insights" className="enterprise-nav-link">Insights</Link>
             <Link href="/#contact" className="enterprise-nav-link">Contact</Link>
           </div>
