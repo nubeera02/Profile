@@ -19,7 +19,7 @@ const corporateLogos = [
   "EXL.png", "johnDeere.avif", "Oxy.png", "Incedo.png",
   "GreatLearning.png", "Cloudadda.png", "Nobleprog_0.png", "nuvepro.png",
   "Reventure.png", "cyforislogo-.png", "sonicbolt.png", "rexor-logo.jpeg",
-  "pepkor.png", "VTEST-LOGO-PNG.png", "healthcare-pharmaceuticals-1646306545[1].png", "bse.png",
+  "pepkor.png", "healthcare-pharmaceuticals-1646306545[1].png", "bse.png",
   "irclass.png",
 ];
 
@@ -232,11 +232,32 @@ export default function Resume() {
             }}
           >
             {activeLogos.map((file, i) => (
-              <div key={i} className="logo-tile-dark">
+              <div
+                key={i}
+                className="logo-tile-dark"
+                style={{
+                  background: "rgba(255, 255, 255, 0.94)",
+                  border: "1px solid rgba(255, 255, 255, 0.25)",
+                  borderRadius: "12px",
+                  boxShadow: "0 4px 16px rgba(0, 0, 0, 0.18)",
+                  padding: "6px 8px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  minHeight: "100px",
+                  overflow: "hidden",
+                }}
+              >
                 <img
                   src={`assets/img/client-logo/${file}`}
                   alt={file.replace(/\.[^/.]+$/, "")}
                   loading="lazy"
+                  style={{
+                    width: "100%",
+                    maxWidth: "180px",
+                    height: "80px",
+                    objectFit: "contain",
+                  }}
                 />
               </div>
             ))}

@@ -1,0 +1,159 @@
+/* ==========================================================================
+   3D Animatic Mouse-Move & Section Motion System
+   ========================================================================== */
+
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --accent-blue: #0563bb;
+  --accent-cyan: #00d4ff;
+}
+
+/* Smooth Section-to-Section Transitions */
+#main > section {
+  position: relative;
+  transition: transform 0.7s var(--motion-ease), opacity 0.7s var(--motion-ease);
+}
+
+#main > section::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(82%, 960px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(5, 99, 187, 0.22),
+    rgba(0, 212, 255, 0.4),
+    rgba(5, 99, 187, 0.22),
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Upgrade AOS motion curves */
+[data-aos] {
+  transition-timing-function: var(--motion-ease) !important;
+}
+
+/* 3D Interactive Cards & Boxes */
+.icon-box,
+.resume-item,
+.count-box,
+.testimonial-item,
+.blog-card,
+.card,
+.info-box {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s var(--motion-ease),
+    box-shadow 0.35s var(--motion-ease) !important;
+  will-change: transform;
+  overflow: hidden;
+}
+
+.icon-box:hover,
+.count-box:hover,
+.testimonial-item:hover,
+.blog-card:hover,
+.card:hover,
+.info-box:hover,
+.resume-item:hover {
+  box-shadow:
+    0 20px 40px rgba(5, 99, 187, 0.14),
+    0 0 0 1px rgba(0, 212, 255, 0.28) !important;
+}
+
+/* Dynamic 3D Specular Glare following mouse position */
+.icon-box::after,
+.count-box::after,
+.testimonial-item::after,
+.blog-card::after,
+.card::after,
+.info-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(0, 212, 255, 0.14),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.icon-box:hover::after,
+.count-box:hover::after,
+.testimonial-item:hover::after,
+.blog-card:hover::after,
+.card:hover::after,
+.info-box:hover::after {
+  opacity: 1;
+}
+
+/* Gallery Motion Graphics & Hover Effect */
+.gallery-card-motion {
+  transition: transform 0.4s var(--motion-ease), box-shadow 0.4s var(--motion-ease) !important;
+}
+
+.gallery-card-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(16px) brightness(0.42);
+  transform: scale(1.12);
+  z-index: 1;
+}
+
+.gallery-card-img {
+  transition: transform 0.45s var(--motion-ease);
+}
+
+.gallery-card-motion:hover .gallery-card-img {
+  transform: scale(1.06);
+}
+
+.gallery-card-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 12px 10px;
+  background: linear-gradient(to top, rgba(2, 6, 23, 0.88), transparent);
+  color: #f8fafc;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: left;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.35s var(--motion-ease);
+  pointer-events: none;
+}
+
+.gallery-card-motion:hover .gallery-card-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #main > section,
+  .icon-box,
+  .resume-item,
+  .count-box,
+  .testimonial-item,
+  .blog-card,
+  .card,
+  .info-box {
+    transition: none !important;
+    transform: none !important;
+  }
+}

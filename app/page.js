@@ -3,9 +3,11 @@
 import React, { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import "./styles/rubrik-motion.css";
 
 import Header from "./components/header";
 import Hero from "./components/hero";
+import Mouse3DEffects from "./components/Mouse3DEffects";
 import dynamic from "next/dynamic";
 
 const About = dynamic(() => import("./components/about"));
@@ -20,11 +22,12 @@ const Footer = dynamic(() => import("./components/footer"));
 
 export default function Home() {
   useEffect(() => {
-    AOS.init({ duration: 450, once: true });
+    AOS.init({ duration: 650, easing: "ease-out-cubic", offset: 60, once: true });
   }, []);
 
   return (
     <>
+      <Mouse3DEffects />
       <Header />
       <main id="main">
         <Hero />

@@ -55,19 +55,15 @@ export default function Contact() {
 
     fetch(googleFormUrl, {
       method: "POST",
+      mode: "no-cors",
       body: formData,
     })
-      .then((response) => {
-        if (response.ok) {
-          setName("");
-          setEmail("");
-          setCompany("");
-          setMessage("");
-          setStatus("success");
-        } else {
-          setStatus("error");
-          setErrorMessage("Error submitting form. Please try again later.");
-        }
+      .then(() => {
+        setName("");
+        setEmail("");
+        setCompany("");
+        setMessage("");
+        setStatus("success");
       })
       .catch(() => {
         setStatus("error");

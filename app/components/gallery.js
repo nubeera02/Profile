@@ -31,12 +31,6 @@ export default function Gallery() {
       alt: "Corporate Training Session - Workshop",
     },
     {
-      src: "assets/img/Mujahed/SelectedImages/Gallery/Hindalco Aditya birla Nirmaan Project Application Modernization.jpeg",
-      width: 800,
-      height: 600,
-      alt: "Hindalco Aditya Birla Nirmaan Project - Application Modernization",
-    },
-    {
       src: "assets/img/gallary/adityaBirla.jpeg",
       width: 800,
       height: 600,
@@ -251,78 +245,47 @@ export default function Gallery() {
             <h2>Photo Gallery</h2>
           </div>
 
-          <div className="hero-slider">
-            <Swiper
-              modules={[Navigation, Pagination, Autoplay]}
-              spaceBetween={30}
-              slidesPerView={1}
-              navigation
-              pagination={{ clickable: true }}
-              autoplay={{ delay: 3000, disableOnInteraction: false }}
-              loop={true}
-              speed={300}
-              autoHeight={true}
-              className="mySwiper"
-            >
-              {photos.map((photo, i) => (
-                <SwiperSlide key={i}>
-                  <button
-                    className="gallery-item-link"
-                    onClick={() => setIndex(i)}
+          <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {photos.map((photo, i) => (
+              <div key={i} className="col">
+                <button
+                  className="gallery-item-link gallery-card-motion card border-0 p-0 w-100"
+                  onClick={() => setIndex(i)}
+                  style={{
+                    cursor: "pointer",
+                    background: "#0f172a",
+                    borderRadius: "14px",
+                    overflow: "hidden",
+                    aspectRatio: "4 / 3",
+                    position: "relative",
+                  }}
+                >
+                  <div
+                    className="gallery-card-bg"
                     style={{
-                      cursor: "pointer",
-                      padding: 0,
-                      border: "none",
-                      background: "none",
-                      display: "block",
-                      width: "100%",
+                      backgroundImage: `url("${photo.src}")`,
                     }}
-                  >
-                    <div
-                      style={{
-                        position: "relative",
-                        width: "100%",
-                        height: "500px",
-                        overflow: "hidden",
-                        backgroundColor: "#1a1a1a",
-                        borderRadius: "12px",
-                        boxShadow: "0 10px 30px rgba(0,0,0,0.5)",
-                      }}
-                    >
-                      {/* Blurred Background to fill "black space" */}
-                      <div
-                        style={{
-                          position: "absolute",
-                          top: 0,
-                          left: 0,
-                          width: "100%",
-                          height: "100%",
-                          backgroundImage: `url(${photo.src})`,
-                          backgroundSize: "cover",
-                          backgroundPosition: "center",
-                          filter: "blur(20px) brightness(0.5)",
-                          transform: "scale(1.1)",
-                          zIndex: 1,
-                        }}
-                      />
-                      {/* Sharp foreground image */}
-                      <img
-                        src={photo.src}
-                        alt={photo.alt}
-                        style={{
-                          position: "relative",
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "contain",
-                          display: "block",
-                          zIndex: 2,
-                        }}
-                      />
-                    </div>
-                  </button>
-                </SwiperSlide>
-              ))}
-            </Swiper>
+                  />
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    className="gallery-card-img"
+                    style={{
+                      position: "relative",
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "contain",
+                      display: "block",
+                      zIndex: 2,
+                    }}
+                  />
+                  <div className="gallery-card-caption">
+                    <span>{photo.alt}</span>
+                  </div>
+                </button>
+              </div>
+            ))}
           </div>
         </div>
       </section>

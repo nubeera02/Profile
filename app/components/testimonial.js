@@ -134,6 +134,46 @@ const testimonials = [
   },
 ];
 
+function mixTestimonials(list) {
+  const groups = new Map();
+  list.forEach((item) => {
+    const key = item.companyLogo || item.role || item.name;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  });
+
+  const result = [];
+  let lastKey = null;
+
+  while (result.length < list.length) {
+    let bestKey = null;
+    let maxLen = 0;
+
+    for (const [key, items] of groups.entries()) {
+      if (items.length > 0 && key !== lastKey && items.length > maxLen) {
+        maxLen = items.length;
+        bestKey = key;
+      }
+    }
+
+    if (!bestKey) {
+      for (const [key, items] of groups.entries()) {
+        if (items.length > 0) {
+          bestKey = key;
+          break;
+        }
+      }
+    }
+
+    result.push(groups.get(bestKey).shift());
+    lastKey = bestKey;
+  }
+
+  return result;
+}
+
+const mixedTestimonials = mixTestimonials(testimonials);
+
 export default function Testimonial() {
   return (
     <section id="testimonials" className="dark-section-alt">
@@ -162,52 +202,32 @@ export default function Testimonial() {
           pagination={{ clickable: true }}
           className="pb-5"
         >
-          {testimonials.map((t, idx) => (
+          {mixedTestimonials.map((t, idx) => (
             <SwiperSlide key={idx} className="h-auto">
               <div className="dark-card p-4 h-100 d-flex flex-column">
-                <div className="d-flex justify-content-between align-items-start mb-3">
-                  <i
-                    className="bi bi-quote fs-2"
-                    style={{ color: "#4385FF", opacity: 0.7 }}
-                  />
-                  <div className="bg-white rounded-2 px-2 py-1">
-                    <img
-                      src={t.companyLogo}
-                      alt={t.role}
-                      style={{ height: 24, width: "auto", objectFit: "contain" }}
-                    />
-                  </div>
-                </div>
-
-                <p
-                  className="mb-4"
-                  style={{ color: "#F5F7FC", fontSize: "0.94rem", lineHeight: 1.7 }}
-                >
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-
-                <div className="mt-auto d-flex align-items-center gap-3 pt-3" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+                <div className="d-flex flex-column align-items-center text-center mb-3 pb-3" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
                   {t.image ? (
                     <img
                       src={t.image}
                       alt={t.name}
-                      className="rounded-circle"
+                      className="rounded-circle mb-3"
                       style={{
-                        width: 48,
-                        height: 48,
+                        width: 84,
+                        height: 84,
                         objectFit: "cover",
                         background: "rgba(67,133,255,0.15)",
+                        border: "2px solid rgba(67,133,255,0.45)",
                       }}
                     />
                   ) : (
                     <span
-                      className="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold"
+                      className="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold mb-3"
                       style={{
-                        width: 48,
-                        height: 48,
+                        width: 84,
+                        height: 84,
                         background: "linear-gradient(135deg, #4385FF 0%, #8865FF 100%)",
                         color: "#ffffff",
-                        fontSize: "0.95rem",
+                        fontSize: "1.35rem",
                         flexShrink: 0,
                       }}
                     >
@@ -218,26 +238,48 @@ export default function Testimonial() {
                         .slice(0, 2)}
                     </span>
                   )}
-                  <div style={{ minWidth: 0 }}>
-                    <div className="fw-bold d-flex align-items-center gap-2" style={{ color: "#F5F7FC", fontSize: "0.94rem" }}>
-                      <span>{t.name}</span>
-                      {t.linkedin && (
-                        <a
-                          href={t.linkedin}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`${t.name} LinkedIn`}
-                          style={{ color: "#4385FF", fontSize: "0.85rem" }}
-                        >
-                          <i className="bx bxl-linkedin" />
-                        </a>
-                      )}
-                    </div>
-                    <div style={{ color: "#A7B1C5", fontSize: "0.8rem" }}>
-                      {t.role}
-                    </div>
+
+                  <div className="fw-bold d-flex align-items-center justify-content-center gap-2" style={{ color: "#F5F7FC", fontSize: "1.05rem" }}>
+                    <span>{t.name}</span>
+                    {t.linkedin && (
+                      <a
+                        href={t.linkedin}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${t.name} LinkedIn`}
+                        style={{ color: "#4385FF", fontSize: "0.95rem" }}
+                      >
+                        <i className="bx bxl-linkedin" />
+                      </a>
+                    )}
+                  </div>
+
+                  <div className="mb-2" style={{ color: "#A7B1C5", fontSize: "0.84rem" }}>
+                    {t.role}
+                  </div>
+
+                  <div
+                    className="bg-white rounded-3 px-3 py-2 mt-2 d-inline-flex align-items-center justify-content-center"
+                    style={{
+                      border: "1px solid rgba(5, 99, 187, 0.16)",
+                      boxShadow: "0 2px 8px rgba(15, 23, 42, 0.06)",
+                      minHeight: 52,
+                    }}
+                  >
+                    <img
+                      src={t.companyLogo}
+                      alt={t.role}
+                      style={{ height: 42, maxWidth: 160, width: "auto", objectFit: "contain" }}
+                    />
                   </div>
                 </div>
+
+                <p
+                  className="mb-0 text-center"
+                  style={{ color: "#F5F7FC", fontSize: "0.94rem", lineHeight: 1.7 }}
+                >
+                  &ldquo;{t.quote}&rdquo;
+                </p>
               </div>
             </SwiperSlide>
           ))}
