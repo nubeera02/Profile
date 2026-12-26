@@ -1,16 +1,8 @@
-import fs from "fs";
-import path from "path";
 import InsightsCategoryView from "../../components/InsightsCategoryView";
-
-const blogsData = JSON.parse(
-  fs.readFileSync(path.join(process.cwd(), "posts/data/blogs.json"), "utf8")
-);
+import { getDomainPosts } from "../insightsUtils";
 
 export default function AiInsightsPage() {
-  const aiPosts = blogsData.filter(
-    (post) =>
-      post.tags && post.tags.some((tag) => tag.toLowerCase().includes("ai"))
-  );
+  const aiPosts = getDomainPosts("ai");
 
   return (
     <InsightsCategoryView

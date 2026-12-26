@@ -1,21 +1,8 @@
-import fs from "fs";
-import path from "path";
 import InsightsCategoryView from "../../components/InsightsCategoryView";
-
-const blogsData = JSON.parse(
-  fs.readFileSync(path.join(process.cwd(), "posts/data/blogs.json"), "utf8")
-);
+import { getDomainPosts } from "../insightsUtils";
 
 export default function BigDataInsightsPage() {
-  const bigDataPosts = blogsData.filter(
-    (post) =>
-      post.tags &&
-      post.tags.some(
-        (tag) =>
-          tag.toLowerCase().includes("big") ||
-          tag.toLowerCase().includes("data")
-      )
-  );
+  const bigDataPosts = getDomainPosts("bigdata");
 
   return (
     <InsightsCategoryView

@@ -5,7 +5,7 @@ import Link from "next/link";
 import Header from "./header";
 import Footer from "./footer";
 
-const POSTS_PER_PAGE = 9;
+const POSTS_PER_PAGE = 12;
 
 export default function InsightsCategoryView({
   title,

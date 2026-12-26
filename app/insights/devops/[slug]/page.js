@@ -1,3 +1,5 @@
+import Link from "next/link";
+import Header from "@/app/components/header";
 import Sidebar from "../../../components/blog/Sidebar";
 import Footer from "../../../components/footer";
 import path from "path";
@@ -20,11 +22,9 @@ export async function generateStaticParams() {
 }
 
 function findMarkdownPath(category, slug) {
-  const candidates = [
-    path.join(process.cwd(), "posts", `${slug}.md`),
-    path.join(process.cwd(), "posts", category, `${slug}.md`),
-  ];
-  for (const p of candidates) {
+  const dirs = ["", category, "01.AI", "02.BigData", "03.Cloud", "04.DevOps", "ai", "bigdata", "cloud", "data", "devops", "newposts", "security"];
+  for (const dir of dirs) {
+    const p = path.join(process.cwd(), "posts", dir, `${slug}.md`);
     if (fs.existsSync(p)) return p;
   }
   return null;
@@ -69,22 +69,25 @@ export default async function BlogPostPage({ params }) {
   const githubEditUrl = `https://github.com/mujahed85/mujahed85.github.io/edit/master/${relPath}`;
   return (
     <>
+      <Header />
       <section className="container dark-section" style={{ paddingTop: "100px" }}>
         <div className="row">
           <div className="col-12" style={{ maxWidth: 920, margin: "0 auto" }}>
-            <a href="/insights/devops" className="btn btn-link mb-3">
-              &larr; Back to DevOps Blogs
-            </a>
-            <a
-              href={githubEditUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline-secondary mb-3 ms-2"
-            >
-              Edit on GitHub
-            </a>
+            <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+              <Link href="/insights/devops" className="btn-outline-dark-ui py-2 px-3">
+                <i className="bi bi-arrow-left" /> Back to DevOps Blogs
+              </Link>
+              <a
+                href={githubEditUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline-dark-ui py-2 px-3"
+              >
+                Edit on GitHub
+              </a>
+            </div>
 
-            <article>
+            <article className="dark-card p-4 p-md-5">
               <BlogContent content={markdownContent} />
             </article>
           </div>

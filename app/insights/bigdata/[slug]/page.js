@@ -14,11 +14,9 @@ export async function generateStaticParams() {
 }
 
 function findMarkdownPath(category, slug) {
-  const candidates = [
-    path.join(process.cwd(), "posts", `${slug}.md`),
-    path.join(process.cwd(), "posts", category, `${slug}.md`),
-  ];
-  for (const p of candidates) {
+  const dirs = ["", category, "01.AI", "02.BigData", "03.Cloud", "04.DevOps", "ai", "bigdata", "cloud", "data", "devops", "newposts", "security"];
+  for (const dir of dirs) {
+    const p = path.join(process.cwd(), "posts", dir, `${slug}.md`);
     if (fs.existsSync(p)) return p;
   }
   return null;

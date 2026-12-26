@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 const trustLogos = [
   "Facebook.png",
   "IBM.png",
@@ -20,6 +22,15 @@ const trustLogos = [
 ];
 
 export default function Hero() {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    vid.load();
+    vid.play().catch(() => {});
+  }, []);
+
   return (
     <>
       <section
@@ -34,7 +45,9 @@ export default function Hero() {
       >
         {/* Original Background Video */}
         <video
+          ref={videoRef}
           id="background-video"
+          src="assets/img/medi/C0003_NoAudio.mp4"
           autoPlay
           loop
           muted
@@ -48,9 +61,7 @@ export default function Hero() {
             zIndex: 0,
             opacity: 0.22,
           }}
-        >
-          <source src="assets/img/medi/C0003_NoAudio.mp4" type="video/mp4" />
-        </video>
+        />
 
         {/* Live Motion-Graphic Network Overlay */}
         <svg
