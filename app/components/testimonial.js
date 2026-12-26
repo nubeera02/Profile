@@ -173,7 +173,16 @@ function mixTestimonials(list) {
   return result;
 }
 
-const mixedTestimonials = mixTestimonials(testimonials);
+const clearPhotos = testimonials.filter(
+  (t) => Boolean(t.image) && !t.image.includes("sonicbolt/")
+);
+const otherTestimonials = testimonials.filter(
+  (t) => !t.image || t.image.includes("sonicbolt/")
+);
+const mixedTestimonials = [
+  ...mixTestimonials(clearPhotos),
+  ...mixTestimonials(otherTestimonials),
+];
 
 export default function Testimonial() {
   const sectionRef = useRef(null);
@@ -268,9 +277,10 @@ export default function Testimonial() {
                       alt={t.name}
                       className="rounded-circle mb-3 tst-avatar"
                       style={{
-                        width: 84,
-                        height: 84,
+                        width: t.image.includes("sonicbolt/") ? 84 : 124,
+                        height: t.image.includes("sonicbolt/") ? 84 : 124,
                         objectFit: "cover",
+                        objectPosition: "top",
                         background: "rgba(67,133,255,0.15)",
                         border: "2px solid rgba(67,133,255,0.45)",
                       }}
@@ -279,11 +289,11 @@ export default function Testimonial() {
                     <span
                       className="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold mb-3 tst-avatar"
                       style={{
-                        width: 84,
-                        height: 84,
+                        width: 124,
+                        height: 124,
                         background: "linear-gradient(135deg, #4385FF 0%, #8865FF 100%)",
                         color: "#ffffff",
-                        fontSize: "1.35rem",
+                        fontSize: "1.75rem",
                         flexShrink: 0,
                       }}
                     >

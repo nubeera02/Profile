@@ -12,7 +12,7 @@ export default function Gallery() {
   const touchStartX = useRef(null);
   const savedScrollY = useRef(0);
 
-  const photos = [
+  const rawPhotos = [
     {
       src: "assets/img/gallary/training-session-1.jpg",
       width: 800,
@@ -225,6 +225,38 @@ export default function Gallery() {
     },
   ];
 
+  // Reorder specific photos: 14th->4th, 19th->6th, 20th->7th, 18th->8th, 23rd->9th (1-based)
+  const promotedMap = new Map([
+    [3, rawPhotos[13]],
+    [5, rawPhotos[18]],
+    [6, rawPhotos[19]],
+    [7, rawPhotos[17]],
+    [8, rawPhotos[22]],
+  ]);
+  const promotedIndices = new Set([13, 18, 19, 17, 22]);
+  const remaining = rawPhotos.filter((_, idx) => !promotedIndices.has(idx));
+  const photos = [];
+  let remIdx = 0;
+  for (let pos = 0; pos < rawPhotos.length; pos++) {
+    if (promotedMap.has(pos)) {
+      photos.push(promotedMap.get(pos));
+    } else {
+      photos.push(remaining[remIdx++]);
+    }
+  }
+
+  // Swap requested positions (1-based: 26th<->5th, 16th<->12th, 20th<->14th) without shifting others
+  const swapPairs = [
+    [25, 4],
+    [15, 11],
+    [19, 13],
+  ];
+  for (const [a, b] of swapPairs) {
+    if (photos[a] && photos[b]) {
+      [photos[a], photos[b]] = [photos[b], photos[a]];
+    }
+  }
+
   const slides = photos.map((photo) => ({
     src: photo.src,
     alt: photo.alt,
@@ -343,7 +375,7 @@ export default function Gallery() {
             </h2>
           </div>
 
-          <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+          <div className="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
             {photos.map((photo, i) => (
               <div
                 key={i}
@@ -351,7 +383,7 @@ export default function Gallery() {
                   thumbRefs.current[i] = el;
                 }}
                 className="col gal-card-slot"
-                style={{ transitionDelay: `${(i % 3) * 100}ms` }}
+                style={{ transitionDelay: `${(i % 4) * 90}ms` }}
               >
                 <button
                   type="button"

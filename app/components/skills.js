@@ -469,6 +469,17 @@ export default function Skills() {
           <div className="row g-4">
             {[
               {
+                title: "Generative AI, Agentic AI & LLMs",
+                icon: "bi-stars",
+                color: "#8865FF",
+                items: [
+                  "Foundation & Reasoning LLMs: OpenAI (GPT-4o, o1/o3), Anthropic Claude, Google Gemini, Llama 3, Mistral, DeepSeek, Qwen",
+                  "Agentic AI & Orchestration: LangGraph, CrewAI, AutoGen, OpenAI Agents SDK, Model Context Protocol (MCP), Tool Use & Function Calling, n8n AI Workflows",
+                  "RAG & Knowledge Systems: Hybrid Search, Agentic RAG, GraphRAG, Chunking & Reranking, LangChain, LlamaIndex, Vector Stores (Pinecone, Qdrant, Milvus, Weaviate, FAISS)",
+                  "Fine-Tuning, Evaluation & LLMOps: LoRA/QLoRA, PEFT, RLHF/DPO, Hugging Face, vLLM, Guardrails, Prompt Engineering, LangSmith, RAGAS & Observability",
+                ],
+              },
+              {
                 title: "Programming & Scripting",
                 icon: "bi-code-slash",
                 color: "#4385FF",
@@ -520,16 +531,6 @@ export default function Skills() {
                   "Containers: Docker, Docker Compose, Docker Swarm, Kubernetes, AWS (ECS, ECR), Azure (AKS, ACR), GCP (GKE)",
                   "CI/CD & IaC: GitHub, Bitbucket, GitLab, Jenkins, Terraform, Ansible, Chef, Puppet, Octopus Deploy",
                   "Monitoring & Testing: Prometheus, Dynatrace, Splunk, Datadog, Selenium, CloudRepo",
-                ],
-              },
-              {
-                title: "Power Platform, Security & APIs",
-                icon: "bi-shield-check",
-                color: "#4385FF",
-                items: [
-                  "Microsoft Power Platform: Power BI, Power Apps, MS BI, Power Automate (AI Builder, Data Connectors, Dataverse)",
-                  "System & Cloud Security: SSL/TLS, VPN, Firewall, Penetration Testing, AWS (KMS, IAM, GuardDuty, Inspector), Azure (VNet, NSG, Key Vault)",
-                  "REST API & OS: Postman, JSON, XML, XSLT, XSD • UNIX, Linux (Ubuntu, Alpine, CentOS, RedHat), macOS, Windows",
                 ],
               },
             ].map((group, gIdx) => (

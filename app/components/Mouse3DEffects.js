@@ -12,29 +12,12 @@ export default function Mouse3DEffects() {
     let activeCard = null;
     let rafId = null;
 
-    // Custom glowing cursor (desktop fine pointer only)
-    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
-    let cursorEl = null;
-    if (isFinePointer) {
-      cursorEl = document.createElement("div");
-      cursorEl.className = "custom-cursor-glow";
-      document.body.appendChild(cursorEl);
-    }
-
     const resetCard = (card) => {
       if (!card) return;
       card.style.transform = "";
     };
 
     const onMouseMove = (e) => {
-      if (cursorEl) {
-        cursorEl.classList.add("is-active");
-        cursorEl.style.left = `${e.clientX}px`;
-        cursorEl.style.top = `${e.clientY}px`;
-        const interactive = e.target.closest("a, button, .btn");
-        cursorEl.classList.toggle("is-hovering", Boolean(interactive));
-      }
-
       const card = e.target.closest(TILT_SELECTOR);
       if (activeCard && activeCard !== card) {
         resetCard(activeCard);
@@ -189,7 +172,6 @@ export default function Mouse3DEffects() {
       staggerObserver.disconnect();
       countObserver.disconnect();
       resetCard(activeCard);
-      if (cursorEl) cursorEl.remove();
     };
   }, []);
 

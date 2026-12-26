@@ -57,24 +57,24 @@ export default function Footer() {
       <div className="ftr-bg-glow" aria-hidden="true" />
       <div className="container position-relative ftr-inner" style={{ zIndex: 1 }}>
         <div className="row g-4 align-items-center justify-content-between mb-4">
-          <div className="col-lg-5">
+          <div className="col-lg-4">
             <h4 className="fw-bold mb-2">
               <span className="ftr-name-mask">
                 <span className="ftr-name-text">Mujahed Hussaini</span>
               </span>
             </h4>
-            <p className="mb-0 ftr-role" style={{ fontSize: "0.9rem", color: "var(--text-secondary)" }}>
+            <p className="mb-0 ftr-role" style={{ fontSize: "0.86rem", color: "var(--text-secondary)" }}>
               Enterprise Data &amp; AI Architect | Corporate Technology Trainer |
               Cloud &amp; DevOps Specialist
             </p>
           </div>
-          <div className="col-lg-7 d-flex flex-wrap gap-2 justify-content-lg-end">
+          <div className="col-lg-8 d-flex flex-wrap flex-lg-nowrap gap-2 justify-content-lg-end">
             {footerLinks.map((item, idx) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="enterprise-nav-link ftr-nav-link"
-                style={{ transitionDelay: inView ? `${120 + idx * 75}ms` : "0ms" }}
+                className="enterprise-nav-link ftr-nav-link text-nowrap"
+                style={{ fontSize: "0.84rem", padding: "6px 8px", transitionDelay: inView ? `${120 + idx * 75}ms` : "0ms" }}
               >
                 {item.label}
               </Link>

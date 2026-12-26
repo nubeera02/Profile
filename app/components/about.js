@@ -147,7 +147,7 @@ export default function About() {
                   href="https://learn.microsoft.com/en-gb/users/mujahedh/"
                   target="_blank"
                   rel="noreferrer"
-                  className="dark-card p-3 d-flex align-items-center justify-content-between text-decoration-none"
+                  className="dark-card p-3 d-flex align-items-center justify-content-between text-decoration-none h-100"
                 >
                   <div className="d-flex align-items-center gap-3">
                     <img src="assets/img/microsoft.png" alt="Microsoft Learn" style={{ width: 32, height: 32, objectFit: "contain" }} />
@@ -164,7 +164,7 @@ export default function About() {
                   href="https://stackoverflow.com/users/462447/mujahed"
                   target="_blank"
                   rel="noreferrer"
-                  className="dark-card p-3 d-flex align-items-center justify-content-between text-decoration-none"
+                  className="dark-card p-3 d-flex align-items-center justify-content-between text-decoration-none h-100"
                 >
                   <div className="d-flex align-items-center gap-3">
                     <img src="assets/img/stack-overflow-icon-2048x2048-7ohycn5z.png" alt="StackOverflow" style={{ width: 32, height: 32, objectFit: "contain" }} />
