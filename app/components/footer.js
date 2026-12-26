@@ -1,8 +1,52 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
+const footerLinks = [
+  { href: "/#about", label: "About" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#expertise", label: "Expertise" },
+  { href: "/#training", label: "Corporate Training" },
+  { href: "/#gallery", label: "Gallery" },
+  { href: "/#testimonials", label: "Testimonials" },
+  { href: "/#insights", label: "Insights" },
+  { href: "/#contact", label: "Contact" },
+];
+
 export default function Footer() {
+  const footerRef = useRef(null);
+  const [inView, setInView] = useState(false);
+  const [isActiveViewport, setIsActiveViewport] = useState(false);
+
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInView(true);
+      setIsActiveViewport(true);
+      return;
+    }
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        setIsActiveViewport(entry.isIntersecting);
+        if (entry.isIntersecting) setInView(true);
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
     <footer
+      ref={footerRef}
+      className={`position-relative overflow-hidden${inView ? " ftr-in-view" : ""}${isActiveViewport ? " ftr-active-viewport" : ""}`}
       style={{
         background: "#080B14",
         borderTop: "1px solid rgba(255,255,255,0.08)",
@@ -10,30 +54,39 @@ export default function Footer() {
         color: "#A7B1C5",
       }}
     >
-      <div className="container">
+      <div className="ftr-bg-glow" aria-hidden="true" />
+      <div className="container position-relative ftr-inner" style={{ zIndex: 1 }}>
         <div className="row g-4 align-items-center justify-content-between mb-4">
           <div className="col-lg-5">
-            <h4 className="fw-bold mb-2">Mujahed Hussaini</h4>
-            <p className="mb-0" style={{ fontSize: "0.9rem", color: "var(--text-secondary)" }}>
+            <h4 className="fw-bold mb-2">
+              <span className="ftr-name-mask">
+                <span className="ftr-name-text">Mujahed Hussaini</span>
+              </span>
+            </h4>
+            <p className="mb-0 ftr-role" style={{ fontSize: "0.9rem", color: "var(--text-secondary)" }}>
               Enterprise Data &amp; AI Architect | Corporate Technology Trainer |
               Cloud &amp; DevOps Specialist
             </p>
           </div>
           <div className="col-lg-7 d-flex flex-wrap gap-2 justify-content-lg-end">
-            <Link href="/#about" className="enterprise-nav-link">About</Link>
-            <Link href="/#experience" className="enterprise-nav-link">Experience</Link>
-            <Link href="/#expertise" className="enterprise-nav-link">Expertise</Link>
-            <Link href="/#training" className="enterprise-nav-link">Corporate Training</Link>
-            <Link href="/#gallery" className="enterprise-nav-link">Gallery</Link>
-            <Link href="/#testimonials" className="enterprise-nav-link">Testimonials</Link>
-            <Link href="/#insights" className="enterprise-nav-link">Insights</Link>
-            <Link href="/#contact" className="enterprise-nav-link">Contact</Link>
+            {footerLinks.map((item, idx) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="enterprise-nav-link ftr-nav-link"
+                style={{ transitionDelay: inView ? `${120 + idx * 75}ms` : "0ms" }}
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
         </div>
 
+        <div className="ftr-divider" aria-hidden="true" />
+
         <div
-          className="pt-4 d-flex flex-wrap justify-content-center justify-content-md-between align-items-center gap-2"
-          style={{ borderTop: "1px solid var(--border-dark)", fontSize: "0.84rem" }}
+          className="pt-4 d-flex flex-wrap justify-content-center justify-content-md-between align-items-center gap-2 ftr-copyright"
+          style={{ fontSize: "0.84rem" }}
         >
           <div>
             © {new Date().getFullYear()} <strong>NubeEra Technologies Pvt. Ltd.</strong> All Rights Reserved.
@@ -46,7 +99,11 @@ export default function Footer() {
         href="#hero"
         aria-label="Back to top"
         title="Back to Home"
-        className="position-fixed d-flex align-items-center justify-content-center text-decoration-none"
+        onClick={(e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+        className="position-fixed d-flex align-items-center justify-content-center text-decoration-none ftr-back-to-top"
         style={{
           right: 22,
           bottom: 22,
@@ -60,7 +117,7 @@ export default function Footer() {
           lineHeight: 1,
         }}
       >
-        <i className="bi bi-arrow-up-short" style={{ fontSize: "1.75rem", lineHeight: 1, display: "block" }} />
+        <i className="bi bi-arrow-up-short ftr-back-arrow" style={{ fontSize: "1.75rem", lineHeight: 1, display: "block" }} />
       </a>
     </footer>
   );

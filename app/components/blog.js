@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 const blogPosts = [
@@ -58,15 +59,50 @@ const blogPosts = [
 ];
 
 export default function Blog() {
+  const sectionRef = useRef(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInView(true);
+      return;
+    }
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setInView(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -100px 0px" }
+    );
+
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <section id="insights" className="dark-section">
-      <div className="container" data-aos="fade-up">
+    <section
+      id="insights"
+      ref={sectionRef}
+      className={`dark-section${inView ? " ins-in-view" : ""}`}
+    >
+      <div className="container">
         <div className="text-center mx-auto mb-5" style={{ maxWidth: 760 }}>
-          <div className="eyebrow-pill mb-3">Insights &amp; Knowledge Hub</div>
-          <h2 className="fw-bold mb-3" style={{ fontSize: "clamp(1.85rem, 3vw, 2.5rem)" }}>
-            Technical Insights &amp; Architecture Articles
+          <div className="eyebrow-pill mb-3 ins-eyebrow">Insights &amp; Knowledge Hub</div>
+          <h2 className="fw-bold mb-3 ins-heading" style={{ fontSize: "clamp(1.85rem, 3vw, 2.5rem)" }}>
+            <span className="ins-line-mask">
+              <span className="ins-line ins-line-1">Technical Insights &amp;</span>
+            </span>{" "}
+            <span className="ins-line-mask">
+              <span className="ins-line ins-line-2">Architecture Articles</span>
+            </span>
           </h2>
-          <p style={{ color: "var(--text-secondary)" }}>
+          <p className="ins-desc" style={{ color: "var(--text-secondary)" }}>
             Curated articles covering AI, Generative AI, Big Data, Multi-Cloud
             Architecture, and DevOps engineering.
           </p>
@@ -75,14 +111,17 @@ export default function Blog() {
         <div className="row g-4">
           {blogPosts.map((post, idx) => (
             <div key={idx} className="col-lg-3 col-md-6">
-              <div className="dark-card overflow-hidden h-100 d-flex flex-column">
+              <div
+                className="dark-card overflow-hidden h-100 d-flex flex-column ins-card"
+                style={{ transitionDelay: inView ? `${idx * 110}ms` : "0ms" }}
+              >
                 {/* Editorial Cover Image + Tool Badges */}
-                <div style={{ height: 165, overflow: "hidden", position: "relative" }}>
+                <div className="ins-img-mask" style={{ height: 165, overflow: "hidden", position: "relative", transitionDelay: inView ? `${idx * 110 + 60}ms` : "0ms" }}>
                   <img
                     src={post.image}
                     alt={post.title}
-                    className="w-100 h-100"
-                    style={{ objectFit: "cover", transition: "transform 0.35s ease" }}
+                    className="w-100 h-100 ins-img"
+                    style={{ objectFit: "cover" }}
                     loading="lazy"
                   />
                   <div
@@ -110,21 +149,21 @@ export default function Blog() {
 
                 <div className="p-4 d-flex flex-column flex-grow-1">
                   <span
-                    className="mb-2 fw-semibold"
+                    className="mb-2 fw-semibold ins-category"
                     style={{ fontSize: "0.74rem", color: "#36D6E8", textTransform: "uppercase" }}
                   >
                     {post.category}
                   </span>
-                  <h4 className="fs-5 fw-bold mb-2">{post.title}</h4>
+                  <h4 className="fs-5 fw-bold mb-2 ins-title">{post.title}</h4>
                   <p style={{ color: "var(--text-secondary)", fontSize: "0.88rem" }} className="mb-4">
                     {post.description}
                   </p>
                   <Link
                     href={post.link}
-                    className="mt-auto fw-semibold text-decoration-none"
+                    className="mt-auto fw-semibold text-decoration-none ins-read-link"
                     style={{ color: "#4385FF", fontSize: "0.9rem" }}
                   >
-                    Read Articles <i className="bi bi-arrow-right ms-1" />
+                    Read Articles <i className="bi bi-arrow-right ms-1 ins-read-arrow d-inline-block" />
                   </Link>
                 </div>
               </div>

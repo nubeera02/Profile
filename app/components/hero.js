@@ -82,7 +82,7 @@ export default function Hero() {
           <div className="row align-items-center justify-content-center">
             <div className="col-lg-10 text-center">
               <div
-                className="d-inline-flex align-items-center gap-2 mb-3 fw-semibold text-uppercase"
+                className="d-inline-flex align-items-center gap-2 mb-3 fw-semibold text-uppercase hero-designation"
                 style={{ fontSize: "0.78rem", letterSpacing: "0.08em", color: "#2563EB" }}
               >
                 <span style={{ width: 24, height: 2, background: "#2563EB", display: "inline-block" }} />
@@ -90,7 +90,7 @@ export default function Hero() {
               </div>
 
               <h1
-                className="fw-bold mb-3"
+                className="fw-bold mb-3 hero-heading"
                 style={{
                   fontSize: "clamp(2.25rem, 4vw, 3.35rem)",
                   lineHeight: 1.12,
@@ -98,11 +98,24 @@ export default function Hero() {
                   color: "#F5F7FC",
                 }}
               >
-                Building Technology Expertise.
+                <span className="hero-word-mask">
+                  <span className="hero-word" style={{ animationDelay: "0.28s" }}>
+                    Building
+                  </span>
+                </span>{" "}
+                <span className="hero-word-mask">
+                  <span className="hero-word" style={{ animationDelay: "0.4s" }}>
+                    Technology
+                  </span>
+                </span>{" "}
+                <span className="hero-word-mask">
+                  <span className="hero-word" style={{ animationDelay: "0.52s" }}>
+                    Expertise.
+                  </span>
+                </span>
                 <span
-                  className="d-block mt-2 fst-italic fw-semibold"
+                  className="d-block mt-2 fst-italic fw-semibold hero-subheading"
                   style={{
-                    color: "#2563EB",
                     fontSize: "clamp(1.35rem, 2.2vw, 1.85rem)",
                     lineHeight: 1.25,
                     letterSpacing: "-0.015em",
@@ -113,7 +126,7 @@ export default function Hero() {
               </h1>
 
               <p
-                className="mb-4 mx-auto"
+                className="mb-4 mx-auto hero-description"
                 style={{
                   fontSize: "1rem",
                   lineHeight: 1.7,
@@ -127,19 +140,19 @@ export default function Hero() {
                 capabilities.
               </p>
 
-              <div className="d-flex flex-wrap justify-content-center gap-3">
-                <a href="#contact" className="btn-accent-gradient">
+              <div className="d-flex flex-wrap justify-content-center gap-3 hero-cta-group">
+                <a href="#contact" className="btn-accent-gradient hero-cta hero-cta-1">
                   Discuss Corporate Training <i className="bi bi-arrow-right" />
                 </a>
                 <a
                   href="trainer-profile.html"
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-outline-dark-ui"
+                  className="btn-outline-dark-ui hero-cta hero-cta-2"
                 >
                   <i className="bi bi-file-earmark-person" /> Trainer Profile
                 </a>
-                <a href="#expertise" className="btn-outline-dark-ui">
+                <a href="#expertise" className="btn-outline-dark-ui hero-cta hero-cta-3">
                   Explore My Expertise
                 </a>
               </div>

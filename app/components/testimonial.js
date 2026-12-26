@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Scrollbar } from "swiper/modules";
+import { Navigation, Pagination, Scrollbar, Autoplay, Keyboard } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -175,24 +176,76 @@ function mixTestimonials(list) {
 const mixedTestimonials = mixTestimonials(testimonials);
 
 export default function Testimonial() {
+  const sectionRef = useRef(null);
+  const swiperRef = useRef(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setInView(true);
+      return;
+    }
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          setInView(true);
+          swiperRef.current?.autoplay?.start();
+        } else {
+          swiperRef.current?.autoplay?.stop();
+        }
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -100px 0px" }
+    );
+
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <section id="testimonials" className="dark-section-alt">
-      <div className="container" data-aos="fade-up">
-        <div className="text-center mx-auto mb-5" style={{ maxWidth: 740 }}>
-          <div className="eyebrow-pill mb-3">Testimonials</div>
-          <h2 className="fw-bold mb-3" style={{ fontSize: "clamp(1.85rem, 3vw, 2.5rem)" }}>
-            Trusted by Engineers &amp; Enterprise Teams
+    <section
+      id="testimonials"
+      ref={sectionRef}
+      className={`dark-section-alt${inView ? " tst-in-view" : ""}`}
+    >
+      <div className="container">
+        <div className="text-center mx-auto mb-5 tst-header-group" style={{ maxWidth: 740 }}>
+          <div className="eyebrow-pill mb-3 tst-eyebrow">Testimonials</div>
+          <h2 className="fw-bold mb-3 tst-heading" style={{ fontSize: "clamp(1.85rem, 3vw, 2.5rem)" }}>
+            <span className="tst-line-mask">
+              <span className="tst-line tst-line-1">Trusted by Engineers &amp;</span>
+            </span>{" "}
+            <span className="tst-line-mask">
+              <span className="tst-line tst-line-2">Enterprise Teams</span>
+            </span>
           </h2>
-          <p style={{ color: "#A7B1C5" }}>
+          <p className="tst-desc" style={{ color: "#A7B1C5" }}>
             Feedback from professionals applying architecture, DevOps, and GenAI
             skills in global enterprise environments.
           </p>
         </div>
 
         <Swiper
-          modules={[Navigation, Pagination, Scrollbar]}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+          }}
+          modules={[Navigation, Pagination, Scrollbar, Autoplay, Keyboard]}
           spaceBetween={24}
           slidesPerView={1}
+          speed={550}
+          loop={true}
+          keyboard={{ enabled: true }}
+          autoplay={{
+            delay: 4800,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
           navigation
           scrollbar={{ draggable: true }}
           breakpoints={{
@@ -200,17 +253,20 @@ export default function Testimonial() {
             1100: { slidesPerView: 3 },
           }}
           pagination={{ clickable: true }}
-          className="pb-5"
+          className="pb-5 tst-swiper"
         >
           {mixedTestimonials.map((t, idx) => (
             <SwiperSlide key={idx} className="h-auto">
-              <div className="dark-card p-4 h-100 d-flex flex-column">
+              <div
+                className="dark-card p-4 h-100 d-flex flex-column tst-card"
+                style={{ transitionDelay: inView ? `${Math.min(idx, 3) * 100}ms` : "0ms" }}
+              >
                 <div className="d-flex flex-column align-items-center text-center mb-3 pb-3" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
                   {t.image ? (
                     <img
                       src={t.image}
                       alt={t.name}
-                      className="rounded-circle mb-3"
+                      className="rounded-circle mb-3 tst-avatar"
                       style={{
                         width: 84,
                         height: 84,
@@ -221,7 +277,7 @@ export default function Testimonial() {
                     />
                   ) : (
                     <span
-                      className="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold mb-3"
+                      className="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold mb-3 tst-avatar"
                       style={{
                         width: 84,
                         height: 84,
@@ -259,7 +315,7 @@ export default function Testimonial() {
                   </div>
 
                   <div
-                    className="bg-white rounded-3 px-3 py-2 mt-2 d-inline-flex align-items-center justify-content-center"
+                    className="bg-white rounded-3 px-3 py-2 mt-2 d-inline-flex align-items-center justify-content-center tst-logo-badge"
                     style={{
                       border: "1px solid rgba(5, 99, 187, 0.16)",
                       boxShadow: "0 2px 8px rgba(15, 23, 42, 0.06)",
@@ -275,7 +331,7 @@ export default function Testimonial() {
                 </div>
 
                 <p
-                  className="mb-0 text-center"
+                  className="mb-0 text-center tst-quote"
                   style={{ color: "#F5F7FC", fontSize: "0.94rem", lineHeight: 1.7 }}
                 >
                   &ldquo;{t.quote}&rdquo;

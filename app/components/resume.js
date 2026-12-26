@@ -31,33 +31,46 @@ const retailLogos = [
   "GreatLearning.png", "Cloudadda.png", "Nobleprog_0.png", "nuvepro.png",
 ];
 
-function AnimatedCounter({ target, suffix = "+" }) {
+function AnimatedCounter({ target, suffix = "+", onComplete }) {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCount(target);
+      if (onComplete) onComplete();
+      return;
+    }
+
     let started = false;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && !started) {
           started = true;
-          const duration = 900;
+          const duration = 1400;
           const startTime = performance.now();
           const step = (now) => {
-            const progress = Math.min((now - startTime) / duration, 1);
-            setCount(Math.floor(progress * target));
-            if (progress < 1) requestAnimationFrame(step);
+            const p = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            setCount(Math.round(eased * target));
+            if (p < 1) {
+              requestAnimationFrame(step);
+            } else if (onComplete) {
+              onComplete();
+            }
           };
           requestAnimationFrame(step);
+          observer.disconnect();
         }
       },
       { threshold: 0.3 }
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [target]);
+  }, [target, onComplete]);
 
   return (
     <span ref={ref}>
@@ -67,8 +80,44 @@ function AnimatedCounter({ target, suffix = "+" }) {
   );
 }
 
+function useOnceInView(threshold = 0.18) {
+  const ref = useRef(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold, rootMargin: "0px 0px -100px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [threshold]);
+
+  return [ref, inView];
+}
+
 export default function Resume() {
   const [logoTab, setLogoTab] = useState("corporate");
+  const [doneCounters, setDoneCounters] = useState({});
+
+  const [headingRef, headingInView] = useOnceInView(0.2);
+  const [countersRef, countersInView] = useOnceInView(0.2);
+  const [highlightsRef, highlightsInView] = useOnceInView(0.15);
+  const [portfolioRef, portfolioInView] = useOnceInView(0.12);
 
   const activeLogos =
     logoTab === "industrial"
@@ -79,21 +128,33 @@ export default function Resume() {
 
   return (
     <section id="experience" className="dark-section">
-      <div className="container" data-aos="fade-up">
+      <div className="container">
         {/* Achievement Showcase */}
-        <div className="text-center mx-auto mb-5" style={{ maxWidth: 760 }}>
-          <div className="eyebrow-pill mb-3">Credentials &amp; Impact</div>
-          <h2 className="fw-bold mb-3" style={{ fontSize: "clamp(1.85rem, 3vw, 2.5rem)" }}>
-            Professional Experience &amp; Verified Achievements
+        <div
+          ref={headingRef}
+          className={`text-center mx-auto mb-5 exp-heading-group${headingInView ? " exp-in-view" : ""}`}
+          style={{ maxWidth: 760 }}
+        >
+          <div className="eyebrow-pill mb-3 exp-eyebrow">Credentials &amp; Impact</div>
+          <h2 className="fw-bold mb-3 exp-heading" style={{ fontSize: "clamp(1.85rem, 3vw, 2.5rem)" }}>
+            <span className="exp-line-mask">
+              <span className="exp-line exp-line-1">Professional Experience &amp;</span>
+            </span>{" "}
+            <span className="exp-line-mask">
+              <span className="exp-line exp-line-2">Verified Achievements</span>
+            </span>
           </h2>
-          <p style={{ color: "#A7B1C5" }}>
+          <p className="exp-desc" style={{ color: "#A7B1C5" }}>
             Two decades of enterprise architecture, lateral corporate training,
             and recognized community contributions.
           </p>
         </div>
 
         {/* Animated Counters */}
-        <div className="row g-4 mb-5">
+        <div
+          ref={countersRef}
+          className={`row g-4 mb-5 exp-counters-group${countersInView ? " exp-in-view" : ""}`}
+        >
           {[
             { value: 20, label: "Years of Professional Experience", color: "#4385FF" },
             { value: 200, label: "Microsoft Learn Badges", color: "#36D6E8" },
@@ -101,12 +162,20 @@ export default function Resume() {
             { value: 12, label: "Microsoft Learn Level", color: "#4385FF" },
           ].map((stat, idx) => (
             <div key={idx} className="col-lg-3 col-6">
-              <div className="dark-card p-4 text-center h-100">
+              <div
+                className={`dark-card p-4 text-center h-100 exp-counter-card${doneCounters[idx] ? " exp-counter-done" : ""}`}
+                style={{ transitionDelay: `${idx * 95}ms` }}
+              >
                 <div
                   className="fw-bold mb-1"
                   style={{ fontSize: "clamp(2rem, 3.5vw, 2.75rem)", color: stat.color }}
                 >
-                  <AnimatedCounter target={stat.value} />
+                  <AnimatedCounter
+                    target={stat.value}
+                    onComplete={() =>
+                      setDoneCounters((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }))
+                    }
+                  />
                 </div>
                 <div style={{ fontSize: "0.86rem", color: "#A7B1C5" }}>
                   {stat.label}
@@ -117,36 +186,54 @@ export default function Resume() {
         </div>
 
         {/* Career & Credential Highlights */}
-        <div className="row g-4 mb-5">
+        <div
+          ref={highlightsRef}
+          className={`row g-4 mb-5 exp-highlights-group${highlightsInView ? " exp-in-view" : ""}`}
+        >
           <div className="col-lg-6">
-            <div className="dark-card p-4 h-100">
+            <div
+              className="dark-card p-4 h-100"
+              onClick={(e) => {
+                const el = e.currentTarget;
+                const isBig = el.dataset.big === "1";
+                el.dataset.big = isBig ? "0" : "1";
+                el.style.transform = isBig ? "" : "scale(1.04)";
+                el.style.zIndex = isBig ? "" : "10";
+                el.style.boxShadow = isBig ? "" : "0 24px 60px rgba(0, 212, 255, 0.25), 0 0 0 1px rgba(0, 212, 255, 0.45)";
+              }}
+              style={{
+                cursor: "pointer",
+                position: "relative",
+                transition: "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease",
+              }}
+            >
               <h4 className="fw-bold mb-3">
-                <i className="bi bi-briefcase me-2" style={{ color: "#4385FF" }} />
+                <i className="bi bi-briefcase me-2 exp-icon-pop" style={{ color: "#4385FF" }} />
                 Architecture &amp; Training Leadership
               </h4>
               <ul className="list-unstyled mb-0" style={{ color: "#A7B1C5", fontSize: "0.92rem" }}>
-                <li className="mb-3">
+                <li className="mb-3 exp-stagger-item" style={{ transitionDelay: "70ms" }}>
                   <strong className="text-white d-block">Enterprise Data &amp; AI Architect</strong>
                   Designing multi-cloud AI/ML, Generative AI, Big Data (PySpark, Databricks,
                   Delta Lake), and DevOps/CloudOps/SysOps platforms.
                 </li>
-                <li className="mb-3">
+                <li className="mb-3 exp-stagger-item" style={{ transitionDelay: "150ms" }}>
                   <strong className="text-white d-block">Corporate Lateral Technology Trainer</strong>
                   Delivering virtual interactive, onsite, and on-demand enterprise
                   programs with real-time case studies and hands-on labs.
                 </li>
-                <li className="mb-3">
+                <li className="mb-3 exp-stagger-item" style={{ transitionDelay: "230ms" }}>
                   <strong className="text-white d-block">Academic &amp; Educational Leadership</strong>
                   Member of the Educational Department at MIT Chhatrapati
                   Sambhajinagar, mentoring and teaching 1,000+ students and
                   working professionals.
                 </li>
-                <li className="mb-3">
+                <li className="mb-3 exp-stagger-item" style={{ transitionDelay: "310ms" }}>
                   <strong className="text-white d-block">Global Training &amp; International Projects</strong>
                   Delivered corporate technology training across multiple
                   countries and contributed to international enterprise projects.
                 </li>
-                <li className="mb-0">
+                <li className="mb-0 exp-stagger-item" style={{ transitionDelay: "390ms" }}>
                   <strong className="text-white d-block">Community Achievements</strong>
                   Recognized AI &amp; Cloud contributor on StackOverflow and
                   Microsoft Learn (232+ Badges, 39+ Trophies, Level 13th+).
@@ -156,9 +243,24 @@ export default function Resume() {
           </div>
 
           <div className="col-lg-6">
-            <div className="dark-card p-4 h-100">
+            <div
+              className="dark-card p-4 h-100"
+              onClick={(e) => {
+                const el = e.currentTarget;
+                const isBig = el.dataset.big === "1";
+                el.dataset.big = isBig ? "0" : "1";
+                el.style.transform = isBig ? "" : "scale(1.04)";
+                el.style.zIndex = isBig ? "" : "10";
+                el.style.boxShadow = isBig ? "" : "0 24px 60px rgba(0, 212, 255, 0.25), 0 0 0 1px rgba(0, 212, 255, 0.45)";
+              }}
+              style={{
+                cursor: "pointer",
+                position: "relative",
+                transition: "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease",
+              }}
+            >
               <h4 className="fw-bold mb-3">
-                <i className="bi bi-patch-check me-2" style={{ color: "#36D6E8" }} />
+                <i className="bi bi-patch-check me-2 exp-icon-pop" style={{ color: "#36D6E8" }} />
                 Certifications
               </h4>
               <ul className="list-unstyled mb-0" style={{ fontSize: "0.88rem", color: "#A7B1C5" }}>
@@ -174,12 +276,27 @@ export default function Resume() {
                   { name: "Oracle Cloud Infrastructure Architect (OCI)", badge: "assets/img/certifications/oci-architect.png" },
                   { name: "Certifications in Python (PCAP, PT101, PT102, PCPP, PCEP)", badge: "assets/img/certifications/python-cert.png" },
                 ].map((cert, idx) => (
-                  <li key={idx} className="mb-2 d-flex align-items-center justify-content-between gap-2 py-1 tech-pill-motion" style={{ borderBottom: "1px solid var(--border-dark)" }}>
+                  <li
+                    key={idx}
+                    className="mb-2 d-flex align-items-center justify-content-between gap-2 py-1 tech-pill-motion cert-row-hover exp-stagger-item"
+                    style={{
+                      borderBottom: "1px solid var(--border-dark)",
+                      transitionDelay: `${idx * 75}ms`,
+                    }}
+                  >
                     <span>{cert.name}</span>
                     <img
                       src={cert.badge}
                       alt={cert.name}
-                      style={{ width: 32, height: 32, objectFit: "contain", borderRadius: 6, flexShrink: 0 }}
+                      className="exp-cert-badge"
+                      style={{
+                        width: 32,
+                        height: 32,
+                        objectFit: "contain",
+                        borderRadius: 6,
+                        flexShrink: 0,
+                        transitionDelay: `${idx * 75}ms`,
+                      }}
                     />
                   </li>
                 ))}
@@ -189,8 +306,11 @@ export default function Resume() {
         </div>
 
         {/* Categorized Client Portfolio */}
-        <div className="pt-3">
-          <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div
+          ref={portfolioRef}
+          className={`pt-3 exp-portfolio-group${portfolioInView ? " exp-in-view" : ""}`}
+        >
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 exp-portfolio-header">
             <div>
               <h3 className="fw-bold mb-1">Corporate Training &amp; Client Portfolio</h3>
               <p className="mb-0" style={{ color: "#A7B1C5", fontSize: "0.92rem" }}>
@@ -225,16 +345,19 @@ export default function Resume() {
           </div>
 
           <div
+            key={logoTab}
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fill, minmax(165px, 1fr))",
               gap: "16px",
+              minHeight: "340px",
+              alignContent: "start",
             }}
           >
             {activeLogos.map((file, i) => (
               <div
-                key={i}
-                className="logo-tile-dark"
+                key={`${logoTab}-${file}-${i}`}
+                className={`logo-tile-dark${portfolioInView ? " exp-logo-animate" : " exp-logo-hidden"}`}
                 style={{
                   background: "rgba(255, 255, 255, 0.94)",
                   border: "1px solid rgba(255, 255, 255, 0.25)",
@@ -246,12 +369,12 @@ export default function Resume() {
                   justifyContent: "center",
                   minHeight: "100px",
                   overflow: "hidden",
+                  animationDelay: `${Math.min((i % 6) * 45 + Math.floor(i / 6) * 40, 520)}ms`,
                 }}
               >
                 <img
                   src={`assets/img/client-logo/${file}`}
                   alt={file.replace(/\.[^/.]+$/, "")}
-                  loading="lazy"
                   style={{
                     width: "100%",
                     maxWidth: "180px",
